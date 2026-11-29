@@ -25,3 +25,31 @@ const mockPharmacyOffers = [
     discountPercent: 20,
   ),
 ];
+
+const mockSellerOffers = [
+  Offer(
+    id: 's1',
+    title: 'Wheelchair, standard',
+    providerName: 'Seller B',
+    distanceKm: 2.4,
+    price: 1800,
+    discountPercent: 12,
+    isUsed: true,
+  ),
+  Offer(
+    id: 's2',
+    title: 'Nebulizer machine',
+    providerName: 'Seller D',
+    distanceKm: 3,
+    price: 950,
+    discountPercent: 18,
+  ),
+  Offer(
+    id: 's3',
+    title: 'Blood pressure monitor',
+    providerName: 'Seller E',
+    distanceKm: 3.4,
+    price: 780,
+    discountPercent: 10,
+  ),
+];
