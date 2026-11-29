@@ -45,6 +45,11 @@ class HomePage extends ConsumerWidget {
               title: 'Pharmacy offers',
               offers: mockPharmacyOffers,
             ),
+            const SizedBox(height: 16),
+            const OffersSection(
+              title: 'Seller offers',
+              offers: mockSellerOffers,
+            ),
             const SizedBox(height: 24),
           ],
         ),
