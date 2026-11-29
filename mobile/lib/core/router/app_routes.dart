@@ -6,4 +6,7 @@ abstract final class AppRoutes {
   static const verifyResetCode = '/verify-reset-code';
   static const resetPassword = '/reset-password';
   static const home = '/home';
+  static const map = '/map';
+  static const notifications = '/notifications';
+  static const search = '/search';
 }

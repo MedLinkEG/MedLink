@@ -71,7 +71,10 @@ class WelcomeScreen extends ConsumerWidget {
                 onPressed: () => context.push(AppRoutes.login),
                 child: Text(l10n.logIn),
               ),
-              TextButton(onPressed: () {}, child: Text(l10n.browseAsGuest)),
+              TextButton(
+                onPressed: () => context.go(AppRoutes.home),
+                child: Text(l10n.browseAsGuest),
+              ),
             ],
           ),
         ),
