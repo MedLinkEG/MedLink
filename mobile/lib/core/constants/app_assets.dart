@@ -1,5 +1,6 @@
 abstract final class AppAssets {
   static const logoWhite = 'assets/images/medlink_logo_white.png';
+  static const logoMark = 'assets/images/logo_mark.png';
   static const pharmacyIcon = 'assets/images/icon_pharmacy.png';
   static const sellerOffersIcon = 'assets/images/icon_seller_offers.png';
   static const prescriptionScanIcon =

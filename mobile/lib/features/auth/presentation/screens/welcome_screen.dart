@@ -5,11 +5,10 @@ import 'package:medlink/core/constants/app_icons.dart';
 import 'package:medlink/core/l10n/locale_provider.dart';
 import 'package:medlink/core/router/app_routes.dart';
 import 'package:medlink/core/theme/app_colors.dart';
+import 'package:medlink/core/theme/app_sizes.dart';
+import 'package:medlink/core/theme/app_text_styles.dart';
 import 'package:medlink/l10n/generated/app_localizations.dart';
 
-/// Welcome screen: gradient card with a language button, three feature
-/// lines, and three buttons. Button styles come from AppTheme, text from
-/// the .arb files in lib/l10n.
 class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
@@ -20,16 +19,15 @@ class WelcomeScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Gradient card: takes the space left over.
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(AppSpacing.xxl),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(AppRadius.xl),
                     gradient: AppColors.brandGradient,
                   ),
                   child: Column(
@@ -44,42 +42,35 @@ class WelcomeScreen extends ConsumerWidget {
                         ),
                       ),
                       const Spacer(),
-                      Text(
-                        l10n.appName,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
+                      Text(l10n.appName, style: AppTextStyles.heroTitle),
+                      const SizedBox(height: AppSpacing.md),
                       Text(
                         l10n.welcomeTagline,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: AppTextStyles.heroSubtitle,
                       ),
                     ],
                   ),
                 ),
               ),
 
-              // 2. Feature lines.
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.xl),
               _FeatureRow(icon: AppIcons.search, text: l10n.featureNearby),
               _FeatureRow(
                 icon: AppIcons.notifications,
                 text: l10n.featureAlerts,
               ),
               _FeatureRow(icon: AppIcons.verified, text: l10n.featureVerified),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.xl),
 
-              // 3. Buttons.
-              FilledButton(onPressed: () {}, child: Text(l10n.createAccount)),
-              const SizedBox(height: 12),
-              OutlinedButton(onPressed: () {}, child: Text(l10n.logIn)),
+              FilledButton(
+                onPressed: () => context.push(AppRoutes.register),
+                child: Text(l10n.createAccount),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              OutlinedButton(
+                onPressed: () => context.push(AppRoutes.login),
+                child: Text(l10n.logIn),
+              ),
               TextButton(
                 onPressed: () => context.go(AppRoutes.home),
                 child: Text(l10n.browseAsGuest),
@@ -92,7 +83,6 @@ class WelcomeScreen extends ConsumerWidget {
   }
 }
 
-/// The small see-through button on the gradient card: "عربي" / "English".
 class _LanguageButton extends StatelessWidget {
   const _LanguageButton({required this.label, required this.onPressed});
 
@@ -103,20 +93,19 @@ class _LanguageButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton.icon(
       onPressed: onPressed,
-      icon: const Icon(AppIcons.language, size: 18),
+      icon: const Icon(AppIcons.language, size: AppSizes.iconSm),
       label: Text(label),
       // White on the card instead of the theme's navy.
       style: TextButton.styleFrom(
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.onBrand,
         backgroundColor: AppColors.glassFill,
         side: const BorderSide(color: AppColors.glassBorder),
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       ),
     );
   }
 }
 
-/// One feature line: an icon in a soft tile, then the text.
 class _FeatureRow extends StatelessWidget {
   const _FeatureRow({required this.icon, required this.text});
 
@@ -126,31 +115,25 @@ class _FeatureRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: AppSizes.featureTile,
+            height: AppSizes.featureTile,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
               gradient: const LinearGradient(
                 colors: [AppColors.tileStart, AppColors.tileEnd],
               ),
             ),
-            child: Icon(icon, size: 20, color: AppColors.teal),
+            child: Icon(icon, size: AppSizes.iconMd, color: AppColors.teal),
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(child: Text(text, style: AppTextStyles.bodyStrong)),
         ],
       ),
     );
