@@ -7,4 +7,8 @@ abstract final class AppAssets {
   static const ordersIcon = 'assets/images/icon_orders.png';
   static const snotifyMeIcon = 'assets/images/icon_notify.png';
   static const favoritesIcon = 'assets/images/icon_favorites.png';
+  static const navHome = 'assets/images/nav_home.png';
+  static const navAi = 'assets/images/nav_ai.png';
+  static const navAccount = 'assets/images/nav_account.png';
+  static const navChats = 'assets/images/nav_chats.png';
 }

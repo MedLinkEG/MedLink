@@ -80,4 +80,46 @@ void main() {
 
     expect(find.byKey(notificationBadgeKey), findsOneWidget);
   });
+
+  testWidgets('bottom tabs switch pages', (tester) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.text('AI'));
+    await tester.pumpAndSettle();
+    expect(find.text('AI coming soon'), findsOneWidget);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  testWidgets('Sell button opens the sell page', (tester) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.byTooltip('Sell'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sell coming soon'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  testWidgets('Prescription Scan opens the AI tab', (tester) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.text('Prescription Scan'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('AI coming soon'), findsOneWidget);
+  });
+
+  testWidgets('Orders shortcut opens the orders page', (tester) async {
+    await pumpHome(tester);
+
+    await tester.tap(find.text('Orders'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Orders coming soon'), findsOneWidget);
+  });
 }
