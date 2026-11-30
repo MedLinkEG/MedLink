@@ -9,4 +9,9 @@ abstract final class AppRoutes {
   static const map = '/map';
   static const notifications = '/notifications';
   static const search = '/search';
+  static const chats = '/chats';
+  static const ai = '/ai';
+  static const account = '/account';
+  static const orders = '/orders';
+  static const sell = '/sell';
 }
