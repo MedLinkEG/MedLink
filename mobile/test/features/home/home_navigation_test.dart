@@ -117,6 +117,10 @@ void main() {
   testWidgets('Orders shortcut opens the orders page', (tester) async {
     await pumpHome(tester);
 
+    // The second row of shortcuts is below the visible area on the
+    // test screen, so scroll to it first.
+    await tester.ensureVisible(find.text('Orders'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Orders'));
     await tester.pumpAndSettle();
 

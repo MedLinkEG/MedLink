@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:medlink/core/constants/app_assets.dart';
 import 'package:medlink/core/theme/app_colors.dart';
 
-const _barHeight = 64.0;
-const _sellSize = 56.0;
-const _notchGap = 6.0;
+const double _barHeight = 64;
+const double _sellSize = 56;
+const double _notchGap = 12;
 const double _sellOverhang = _sellSize / 2 + 2;
-const _iconSize = 36.0;
+const double _iconSize = 36;
 
 const _sellBeforeTab = 2;
 const _tabs = [
@@ -166,12 +166,18 @@ class _TabButton extends StatelessWidget {
               children: [
                 _TabIcon(tab: tab),
                 const SizedBox(height: 3),
-                Text(
-                  tab.label,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
-                    color: selected ? AppColors.navy : AppColors.textSecondary,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    tab.label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
+                      color: selected
+                          ? AppColors.navy
+                          : AppColors.textSecondary,
+                    ),
                   ),
                 ),
               ],
